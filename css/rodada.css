@@ -1,0 +1,299 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    color: #333;
+}
+
+.container-partida {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 820px;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* Cabeçalho da Partida */
+.header-partida {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px dashed #dee2e6;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.info-jogador {
+    text-align: left;
+    flex: 1;
+    min-width: 140px;
+}
+
+.badge-rodada {
+    display: inline-block;
+    background-color: #4361ee;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 6px;
+}
+
+.nome-jogador {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #2b2d42;
+    word-break: break-word;
+}
+
+/* Letra Sorteada em Destaque */
+.letra-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.letra-label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #6c757d;
+    margin-bottom: 4px;
+}
+
+.letra-sorteada {
+    width: 75px;
+    height: 75px;
+    background-color: #ffb703;
+    color: #e63946;
+    font-size: 3.2rem;
+    font-weight: 900;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 18px;
+    box-shadow: 0 6px 0 #d99b00;
+    transform: rotate(-3deg);
+    text-shadow: 2px 2px 0px #fff;
+}
+
+/* Cronômetro */
+.timer-box {
+    text-align: right;
+    background-color: #f8f9fa;
+    border: 2px solid #dee2e6;
+    padding: 10px 18px;
+    border-radius: 14px;
+    min-width: 120px;
+}
+
+.timer-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #6c757d;
+    text-transform: uppercase;
+    display: block;
+}
+
+.timer-valor {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #2b2d42;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Grade de Categorias / Inputs em 2 Colunas */
+.grid-temas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.campo-tema {
+    background-color: #f8f9fa;
+    border: 2px solid #e9ecef;
+    border-radius: 14px;
+    padding: 14px 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo-tema:focus-within {
+    border-color: #4361ee;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(67, 97, 238, 0.12);
+}
+
+.campo-tema label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: #1d3557;
+    margin-bottom: 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.campo-tema input[type="text"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #dee2e6;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #2b2d42;
+    background-color: #ffffff;
+    transition: border-color 0.2s;
+}
+
+.campo-tema input[type="text"]:focus {
+    outline: none;
+    border-color: #ffb703;
+}
+
+.campo-tema input[type="text"]::placeholder {
+    color: #adb5bd;
+    font-weight: 400;
+}
+
+/* Botão STOP */
+.btn-stop {
+    width: 100%;
+    padding: 18px;
+    background-color: #e63946;
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    font-size: 1.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #a41623;
+    transition: transform 0.1s, box-shadow 0.1s, background-color 0.2s;
+    touch-action: manipulation;
+}
+
+.btn-stop:hover {
+    background-color: #d62828;
+}
+
+.btn-stop:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #a41623;
+}
+
+/* Tablets */
+@media (max-width: 820px) {
+    .container-partida {
+        padding: 24px 20px;
+    }
+}
+
+/* Celulares */
+@media (max-width: 580px) {
+    body {
+        padding: 10px;
+        justify-content: flex-start;
+    }
+
+    .container-partida {
+        padding: 16px 12px;
+        border-radius: 16px;
+        margin: auto 0;
+    }
+
+    .header-partida {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "info info"
+            "letra timer";
+        align-items: center;
+        gap: 12px;
+        padding-bottom: 16px;
+        margin-bottom: 18px;
+    }
+
+    .info-jogador {
+        grid-area: info;
+        text-align: center;
+        border-bottom: 1px solid #f1f3f5;
+        padding-bottom: 10px;
+    }
+
+    .letra-box {
+        grid-area: letra;
+        justify-self: start;
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    .letra-sorteada {
+        width: 58px;
+        height: 58px;
+        font-size: 2.4rem;
+        border-radius: 14px;
+    }
+
+    .timer-box {
+        grid-area: timer;
+        justify-self: end;
+        text-align: center;
+        padding: 8px 14px;
+        min-width: auto;
+    }
+
+    .timer-valor {
+        font-size: 1.35rem;
+    }
+
+    .grid-temas {
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .campo-tema {
+        padding: 10px;
+        border-radius: 10px;
+    }
+
+    .campo-tema label {
+        font-size: 0.78rem;
+        margin-bottom: 6px;
+    }
+
+    .campo-tema input[type="text"] {
+        padding: 9px 10px;
+        font-size: 1rem;
+    }
+
+    .btn-stop {
+        padding: 16px;
+        font-size: 1.3rem;
+        position: sticky;
+        bottom: 10px;
+        z-index: 10;
+    }
+}

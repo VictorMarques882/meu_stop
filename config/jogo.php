@@ -31,97 +31,51 @@ $temasLimpos = array_map(function ($t) {
     return htmlspecialchars(trim($t), ENT_QUOTES, 'UTF-8');
 }, $temas);
 
-// sistema da letra aleatoria
-$alfabeto = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
-$letraSorteada = $alfabeto[array_rand($alfabeto)];
+// Gera um código único de 4 caracteres para a sala (ex: K9B2)
+$codigoSala = strtoupper(substr(str_shuffle('ABCDEFGHJKLMNPQRSTUVWXYZ23456789'), 0, 4));
+
+try {
+    // Inicia transação para garantir que sala, temas e jogador sejam salvos juntos
+    $pdo->beginTransaction();
+
+    // 1. Cria a sala em modo 'aguardando' (sem iniciar o tempo ainda)
+    $stmtSala = $pdo->prepare("INSERT INTO salas (codigo, total_rodadas, status) VALUES (?, ?, 'aguardando')");
+    $stmtSala->execute([$codigoSala, $rodadas]);
+    $salaId = $pdo->lastInsertId();
+
+    // 2. Insere cada tema na tabela 'temas' usando a coluna 'nome_tema'
+    $stmtTema = $pdo->prepare("INSERT INTO temas (sala_id, nome_tema) VALUES (?, ?)");
+    foreach ($temasLimpos as $tema) {
+        $stmtTema->execute([$salaId, $tema]);
+    }
+
+    // 3. Insere o criador na tabela 'jogadores' como dono (is_dono = 1)
+    $stmtJogador = $pdo->prepare("INSERT INTO jogadores (sala_id, nome, is_dono) VALUES (?, ?, 1)");
+    $stmtJogador->execute([$salaId, $nome]);
+    $jogadorId = $pdo->lastInsertId();
+
+    $pdo->commit();
+
+    // 4. Guarda apenas os IDs essenciais na sessão
+    $_SESSION['sala_id'] = $salaId;
+    $_SESSION['jogador_id'] = $jogadorId;
+    $_SESSION['nome'] = $nome;
+
+    // Envia para a sala de espera (lobby.php)
+    header("Location: ../lobby.php");
+    exit;
+} catch (PDOException $e) {
+    $pdo->rollBack();
+    $_SESSION['msg'][] = "Erro ao criar a sala: " . $e->getMessage();
+    header("Location: ../index.php");
+    exit;
+}
+
 //guardando os dados pra usar futuramente
-$_SESSION['nome'] = $nome;
-$_SESSION['total_rodadas'] = $rodadas;
-$_SESSION['rodada_atual'] = 1;
-$_SESSION['temas'] = $temasLimpos;
-$_SESSION['letra_atual'] = $letraSorteada;
-$_SESSION['letras_usadas'] = [$letraSorteada];
+// $_SESSION['nome'] = $nome;
+// $_SESSION['total_rodadas'] = $rodadas;
+// $_SESSION['rodada_atual'] = 1;
+// $_SESSION['temas'] = $temasLimpos;
 
-?> 
-
-
-
-<!DOCTYPE html>
-<html lang="pt-BR">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stop! - Partida em Andamento</title>
-    <link rel="stylesheet" href="../css/jogo.css">
-</head>
-
-<body>
-
-    <div class="container-partida">
-        <!-- Cabeçalho com Rodada, Letra Sorteada e Tempo -->
-        <div class="header-partida">
-            <div class="info-jogador">
-                <span class="badge-rodada">Rodada 1 de 5</span>
-                <div class="nome-jogador">Jogador: <?= $_SESSION['nome'] ?></div>
-            </div>
-
-            <div class="letra-box">
-                <span class="letra-label">Letra</span>
-                <div class="letra-sorteada"><?= $letraSorteada ?></div>
-            </div>
-
-            <div class="timer-box">
-                <span class="timer-label">Tempo</span>
-                <span class="timer-valor">01:30</span>
-            </div>
-        </div>
-
-        <!-- Formulário com os temas da rodada -->
-        <form action="resultado.php" method="POST">
-            <div class="grid-temas">
-                <!-- <div class="campo-tema">
-                    <label for="tema_0"></label>
-                    <input type="text" id="tema_0" name="respostas[Nome]" placeholder="Com a letra M..." autocomplete="off">
-                </div> -->
-
-                <?php foreach ($temas as $tema): ?>
-                    <div class="campo-tema">
-                        <label for="tema_0"><?= $tema ?></label>
-                        <input type="text" id="tema_0" name="respostas[]" placeholder="Com a letra <?= $letraSorteada ?>..." autocomplete="off">
-                    </div>
-                <?php endforeach ?>
-
-                <!-- <div class="campo-tema">
-                    <label for="tema_1">CEP</label>
-                    <input type="text" id="tema_1" name="respostas[CEP]" placeholder="Com a letra M..." autocomplete="off">
-                </div>
-
-                <div class="campo-tema">
-                    <label for="tema_2">Animal</label>
-                    <input type="text" id="tema_2" name="respostas[Animal]" placeholder="Com a letra M..." autocomplete="off">
-                </div>
-
-                <div class="campo-tema">
-                    <label for="tema_3">Objeto</label>
-                    <input type="text" id="tema_3" name="respostas[Objeto]" placeholder="Com a letra M..." autocomplete="off">
-                </div>
-
-                <div class="campo-tema">
-                    <label for="tema_4">Cor</label>
-                    <input type="text" id="tema_4" name="respostas[Cor]" placeholder="Com a letra M..." autocomplete="off">
-                </div>
-
-                <div class="campo-tema">
-                    <label for="tema_5">Comida</label>
-                    <input type="text" id="tema_5" name="respostas[Comida]" placeholder="Com a letra M..." autocomplete="off">
-                </div> -->
-            </div>
-
-            <button type="submit" class="btn-stop">🛑 STOP!</button>
-        </form>
-    </div>
-
-</body>
-
-</html>
+// header("Location: ../rodada.php");
+// exit;
