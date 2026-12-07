@@ -66,10 +66,6 @@ $letraAtual = $_SESSION['letra_atual'];
         <!-- Formulário com os temas da rodada -->
         <form action="resultado.php" method="POST">
             <div class="grid-temas">
-                <!-- <div class="campo-tema">
-                    <label for="tema_0"></label>
-                    <input type="text" id="tema_0" name="respostas[Nome]" placeholder="Com a letra M..." autocomplete="off">
-                </div> -->
 
                 <?php foreach ($temas as $tema): ?>
                     <div class="campo-tema">
@@ -77,31 +73,6 @@ $letraAtual = $_SESSION['letra_atual'];
                         <input type="text" id="tema_0" name="respostas[]" placeholder="Com a letra <?= $letraAtual ?>..." autocomplete="off">
                     </div>
                 <?php endforeach ?>
-
-                <!-- <div class="campo-tema">
-                    <label for="tema_1">CEP</label>
-                    <input type="text" id="tema_1" name="respostas[CEP]" placeholder="Com a letra M..." autocomplete="off">
-                </div>
-
-                <div class="campo-tema">
-                    <label for="tema_2">Animal</label>
-                    <input type="text" id="tema_2" name="respostas[Animal]" placeholder="Com a letra M..." autocomplete="off">
-                </div>
-
-                <div class="campo-tema">
-                    <label for="tema_3">Objeto</label>
-                    <input type="text" id="tema_3" name="respostas[Objeto]" placeholder="Com a letra M..." autocomplete="off">
-                </div>
-
-                <div class="campo-tema">
-                    <label for="tema_4">Cor</label>
-                    <input type="text" id="tema_4" name="respostas[Cor]" placeholder="Com a letra M..." autocomplete="off">
-                </div>
-
-                <div class="campo-tema">
-                    <label for="tema_5">Comida</label>
-                    <input type="text" id="tema_5" name="respostas[Comida]" placeholder="Com a letra M..." autocomplete="off">
-                </div> -->
             </div>
 
             <button type="submit" class="btn-stop">🛑 STOP!</button>
