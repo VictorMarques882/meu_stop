@@ -1,15 +1,25 @@
-<?php session_start();
-
+<?php
+session_start();
 require_once __DIR__ . '/config/conexao.php';
 
-// Limpa salas abandonadas onde o criador fechou o navegador (Alt+F4) há mais de 10 segundos
+// 1. Apaga salas temporárias já finalizadas há mais de 5 minutos (mantendo o historico_partidas intacto)
+$pdo->exec("DELETE FROM salas WHERE status = 'finalizada' AND criado_em < (NOW() - INTERVAL 5 MINUTE)");
+
+// 2. Apaga salas abandonadas no lobby onde o criador fechou o navegador há mais de 10 segundos
 $pdo->exec("
     DELETE s FROM salas s
     INNER JOIN jogadores j ON j.sala_id = s.id AND j.is_criador = 1
     WHERE s.status = 'aguardando' AND j.ultimo_ping < (NOW() - INTERVAL 10 SECOND)
 ");
-?>
 
+// 3. Busca os últimos 5 campeões para exibir no quadro da tela inicial
+$stmtHist = $pdo->query("
+    SELECT vencedor_apelido, vencedor_pontos, total_rodadas 
+    FROM historico_partidas 
+    ORDER BY id DESC 
+    LIMIT 5
+");
+$ultimosCampeoes = $stmtHist->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -84,9 +94,27 @@ $pdo->exec("
                     <input type="text" id="codigo" name="codigo" placeholder="Ex: K9B2" maxlength="4" style="text-transform: uppercase;" required>
                 </div>
 
-                <button type="submit" class="btn-jogar">Entrar na Sala</button>
+                <button type="submit" class="btn-jogar btn-entrar">Entrar na Sala</button>
             </form>
         </div>
+
+        <!-- Quadro de Últimos Campeões -->
+        <?php if (!empty($ultimosCampeoes)): ?>
+            <div class="historico-box">
+                <h3 class="historico-titulo">🏆 Últimos Campeões</h3>
+                <div class="historico-lista">
+                    <?php foreach ($ultimosCampeoes as $camp): ?>
+                        <div class="historico-item">
+                            <span>
+                                <?= htmlspecialchars($camp['vencedor_apelido']) ?>
+                                <small class="historico-rodadas">(<?= (int) $camp['total_rodadas'] ?> rodadas)</small>
+                            </span>
+                            <span class="historico-pontos"><?= (int) $camp['vencedor_pontos'] ?> pts</span>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        <?php endif; ?>
     </div>
 
     <script>
@@ -157,7 +185,6 @@ $pdo->exec("
         });
 
         form.addEventListener('submit', (e) => {
-            // Se o usuário digitou algo no campo e clicou direto em "Criar Sala" sem apertar "+", adiciona automaticamente
             if (inputTema.value.trim() !== '') {
                 adicionarTema(inputTema.value, false);
             }

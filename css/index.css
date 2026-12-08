@@ -266,6 +266,66 @@
            box-shadow: 0 1px 0 #3651d4;
        }
 
+       /* Quadro de Últimos Campeões */
+       .historico-box {
+           margin-top: 24px;
+           border-top: 2px dashed #dee2e6;
+           padding-top: 18px;
+           text-align: left;
+       }
+
+       .historico-titulo {
+           font-size: 0.85rem;
+           font-weight: 800;
+           text-transform: uppercase;
+           color: #1d3557;
+           margin-bottom: 12px;
+           text-align: center;
+           letter-spacing: 0.5px;
+       }
+
+       .historico-lista {
+           display: flex;
+           flex-direction: column;
+           gap: 8px;
+       }
+
+       .historico-item {
+           display: flex;
+           justify-content: space-between;
+           align-items: center;
+           background-color: #f8f9fa;
+           border: 2px solid #dee2e6;
+           padding: 10px 14px;
+           border-radius: 12px;
+           font-size: 0.9rem;
+           font-weight: 700;
+           color: #2b2d42;
+           animation: fadeIn 0.2s ease-out;
+       }
+
+       .historico-item:first-child {
+           background-color: #fff8e1;
+           border-color: #ffb703;
+       }
+
+       .historico-rodadas {
+           color: #6c757d;
+           font-size: 0.78rem;
+           font-weight: 600;
+           margin-left: 4px;
+       }
+
+       .historico-pontos {
+           background-color: #2ec4b6;
+           color: #ffffff;
+           padding: 4px 10px;
+           border-radius: 12px;
+           font-size: 0.82rem;
+           font-weight: 900;
+           flex-shrink: 0;
+       }
+
        @media (max-width: 380px) {
            body {
                padding: 10px;

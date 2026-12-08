@@ -50,7 +50,7 @@ $temas = $stmtTemas->fetchAll(PDO::FETCH_COLUMN);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lobby - Sala <?= htmlspecialchars($sala['codigo']) ?></title>
-    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="stylesheet" href="css/lobby.css">
 </head>
 <body>
 
